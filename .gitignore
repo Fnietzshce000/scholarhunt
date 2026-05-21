@@ -1,0 +1,53 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local dependency folders
+.venv/
+.deps/
+venv/
+env/
+
+# Local runtime data
+scholar.db
+*.db
+*.sqlite
+*.sqlite3
+dl_log.txt
+.tmp/
+.tmp_smoke/
+.live_test_downloads/
+downloads/
+exports/
+
+# Generated reports and downloaded papers
+*.pdf
+*.bib
+*.csv
+*.xlsx
+*.docx
+*.pptx
+*.zip
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Test/build artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/

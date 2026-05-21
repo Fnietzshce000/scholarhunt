@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarHunt - Akademik Makale Arama</title>
+    <meta name="description" content="Ucretsiz akademik makale arama ve toplu indirme araci">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </div>
+                <h1 class="brand-name">Scholar<span>Hunt</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="search" id="nav-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <span>Arama</span>
+                </button>
+                <button class="nav-btn" data-tab="favorites" id="nav-favorites">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span>Favoriler</span>
+                </button>
+                <button class="nav-btn" data-tab="downloads" id="nav-downloads">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>Indirmeler</span>
+                </button>
+                <button class="nav-btn" data-tab="library" id="nav-library">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span>Kutuphane</span>
+                </button>
+                <button class="nav-btn" data-tab="stats" id="nav-stats">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    <span>Istatistik</span>
+                </button>
+                <button class="nav-btn" data-tab="history" id="nav-history">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span>Gecmis</span>
+                </button>
+                <button class="nav-btn" data-tab="settings" id="nav-settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+                    </svg>
+                    <span>Ayarlar</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="api-status" id="api-status">
+                    <div class="status-dot"></div>
+                    <span id="api-status-text">Kaynaklar yukleniyor</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="tab-content active" id="tab-search">
+                <div class="search-hero">
+                    <h2 class="hero-title">Akademik Makale <span class="gradient-text">Arama</span></h2>
+                    <p class="hero-sub">Akademik kaynaklarda eszamanli arama yapin, PDFleri toplu indirin</p>
+                    <form class="search-form" id="search-form">
+                        <div class="search-input-group">
+                            <div class="search-input-wrapper">
+                                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.3-4.3" />
+                                </svg>
+                                <input type="text" id="search-query" class="search-input" placeholder="Anahtar kelime girin... (orn: interior design, sinema tarihi)" autocomplete="off" required>
+                                <button type="submit" class="search-btn" id="search-btn">
+                                    <span class="btn-text">Ara</span>
+                                    <div class="btn-loader" style="display:none"></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="search-filters">
+                            <div class="filter-group">
+                                <label>Arama Modu</label>
+                                <select id="search-mode" class="filter-select mode-select">
+                                    <option value="balanced" selected>Dengeli</option>
+                                    <option value="fast">Hizli</option>
+                                    <option value="wide">Genis</option>
+                                    <option value="pdf">Sadece PDF</option>
+                                    <option value="books">Kitap / Tez</option>
+                                    <option value="biomedical">Biyomedikal</option>
+                                    <option value="ai">AI / ML</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Yil Araligi</label>
+                                <div class="filter-row">
+                                    <input type="number" id="year-from" class="filter-input" placeholder="2000" min="1900" max="2026">
+                                    <span class="filter-sep">-</span>
+                                    <input type="number" id="year-to" class="filter-input" placeholder="2026" min="1900" max="2026">
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <label>Maks. Sonuc</label>
+                                <select id="max-results" class="filter-select">
+                                    <option value="50">50</option>
+                                    <option value="100" selected>100</option>
+                                    <option value="300">300</option>
+                                    <option value="500">500</option>
+                                    <option value="1000">1000</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Dil</label>
+                                <select id="language-filter" class="filter-select">
+                                    <option value="all">Tumu</option>
+                                    <option value="tr">Turkce</option>
+                                    <option value="en">Ingilizce</option>
+                                </select>
+                            </div>
+                            <div class="filter-group sources-group">
+                                <label>Kaynaklar</label>
+                                <div class="source-chips" id="source-chips"></div>
+                            </div>
+                            <div class="filter-group">
+                                <label title="Otomatik Ingilizce Ceviri ile Ara">Secenekler</label>
+                                <div class="filter-row" style="padding-top:8px">
+                                    <label class="deep-search-label" title="Sorguyu otomatik cevirip eszamanli iki dilde arar">
+                                        <input type="checkbox" id="deep-search-toggle" class="deep-search-checkbox">
+                                        Derin Arama (Oto-Ceviri)
+                                    </label>
+                                    <label class="deep-search-label" title="Daha fazla ama daha yavas kaynaklari da arar">
+                                        <input type="checkbox" id="wide-source-toggle" class="deep-search-checkbox">
+                                        Genis Kaynak Modu
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="results-section" id="results-section" style="display:none">
+                    <div class="results-header">
+                        <div class="results-info">
+                            <h3 id="results-title">Sonuclar</h3>
+                            <span class="results-count" id="results-count"></span>
+                        </div>
+                        <div class="results-actions">
+                            <button class="action-btn" id="fav-search-btn" title="Aramayi Favorilere Ekle">Favori</button>
+                            <button class="action-btn" id="select-all-btn" title="Tumunu Sec">Tumunu Sec</button>
+                            <button class="action-btn primary" id="download-selected-btn" disabled title="Secilenleri Indir">
+                                <span id="download-btn-text">Indir</span>
+                            </button>
+                            <div class="export-dropdown">
+                                <button class="action-btn" id="export-btn" title="Disa Aktar">Disa Aktar</button>
+                                <div class="export-menu" id="export-menu" style="display:none">
+                                    <button class="export-option" data-format="pdf">PDF Rapor</button>
+                                    <button class="export-option" data-format="notebook">NotebookLM (.md)</button>
+                                    <button class="export-option" data-format="csv">CSV (Excel)</button>
+                                    <button class="export-option" data-format="bibtex">BibTeX</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="results-list" id="results-list"></div>
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                        </svg>
+                    </div>
+                    <p>Arama yaparak baslayin</p>
+                    <span class="empty-hint" id="empty-sources-hint">Kaynak listesi yukleniyor</span>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-favorites">
+                <div class="page-header">
+                    <h2><span class="gradient-text">Favori Aramalar</span></h2>
+                </div>
+                <div class="favorites-list" id="favorites-list"></div>
+                <div class="empty-state" id="favorites-empty">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                    </div>
+                    <p>Henuz favori arama yok</p>
+                    <span class="empty-hint">Arama sonuclarinda favori butonuna tiklayarak favori ekleyin</span>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-downloads">
+                <div class="page-header">
+                    <h2>Indirme <span class="gradient-text">Yonetimi</span></h2>
+                </div>
+                <div class="download-progress-card" id="download-progress-card" style="display:none">
+                    <div class="progress-header">
+                        <h3 id="progress-title">Indiriliyor...</h3>
+                        <button class="cancel-btn" id="cancel-download-btn">Iptal</button>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="progress-text">0 / 0</span>
+                        <span id="progress-current"></span>
+                    </div>
+                </div>
+                <div class="stats-section" id="download-results-panel" style="display:none">
+                    <h3>Indirme Sonuclari</h3>
+                    <div class="download-results-list" id="download-results-list"></div>
+                </div>
+                <div class="empty-state" id="downloads-empty">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                    </div>
+                    <p>Henuz indirme yok</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-library">
+                <div class="page-header">
+                    <h2>PDF <span class="gradient-text">Kutuphane Yoneticisi</span></h2>
+                </div>
+                <div class="library-scan-card">
+                    <p style="margin-bottom: 15px; color: var(--text-secondary);">Bilgisayarinizdaki karmasik isimli PDF dosyalarinin tam yolunu (orn: <code>C:\Belgeler\Makaleler</code>) girin. Sistem PDFlerin DOIlerini bulup gercek makale ismine gore otomatik yeniden adlandirir.</p>
+                    <div class="search-input-group" style="padding: 0; background: none; box-shadow: none;">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                            </svg>
+                            <input type="text" id="library-dir-input" class="search-input" placeholder="Taranacak klasorun tam yolunu girin..." autocomplete="off">
+                            <button type="button" class="search-btn" id="library-scan-btn">
+                                <span class="btn-text">Klasoru Tara</span>
+                                <div class="btn-loader" style="display:none"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="library-results" id="library-results" style="display:none; margin-top:20px;">
+                    <div class="stats-grid" id="library-stats-grid" style="margin-bottom: 20px;">
+                        <div class="stat-card">
+                            <div class="stat-value" id="lib-stat-total">0</div>
+                            <div class="stat-label">Taranan PDF</div>
+                        </div>
+                        <div class="stat-card" style="border-left: 2px solid #00e676;">
+                            <div class="stat-value" id="lib-stat-success" style="color:#00e676">0</div>
+                            <div class="stat-label">Duzeltildi</div>
+                        </div>
+                        <div class="stat-card" style="border-left: 2px solid #ffab00;">
+                            <div class="stat-value" id="lib-stat-error" style="color:#ffab00">0</div>
+                            <div class="stat-label">Atlandi/Hata</div>
+                        </div>
+                    </div>
+
+                    <div class="recent-searches-table">
+                        <table id="library-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Durum</th>
+                                    <th>Eski Isim</th>
+                                    <th>Yeni Isim / Hata Nedeni</th>
+                                    <th>DOI</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-stats">
+                <div class="page-header">
+                    <h2><span class="gradient-text">Istatistikler</span></h2>
+                </div>
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-searches">0</div>
+                        <div class="stat-label">Toplam Arama</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-papers">0</div>
+                        <div class="stat-label">Bulunan Makale</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-favorites">0</div>
+                        <div class="stat-label">Favori Arama</div>
+                    </div>
+                </div>
+                <div class="stats-section">
+                    <h3>Kaynak Bazli Sonuc Dagilimi</h3>
+                    <div class="source-bars" id="source-bars"></div>
+                </div>
+                <div class="stats-section">
+                    <h3>PDF Durumu</h3>
+                    <div class="source-bars" id="pdf-status-bars"></div>
+                </div>
+                <div class="stats-section">
+                    <h3>Indirme Stratejileri</h3>
+                    <div class="source-bars" id="download-strategy-bars"></div>
+                </div>
+                <div class="stats-section">
+                    <h3>Kaynak Sagligi</h3>
+                    <div class="recent-searches-table" id="source-health-table"></div>
+                </div>
+                <div class="stats-section">
+                    <h3>Son Aramalar</h3>
+                    <div class="recent-searches-table" id="recent-searches-table"></div>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-history">
+                <div class="page-header">
+                    <h2>Arama <span class="gradient-text">Gecmisi</span></h2>
+                </div>
+                <div class="history-list" id="history-list"></div>
+                <div class="empty-state" id="history-empty">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <p>Henuz arama gecmisi yok</p>
+                </div>
+            </section>
+
+            <section class="tab-content" id="tab-settings">
+                <div class="page-header">
+                    <h2><span class="gradient-text">Ayarlar</span></h2>
+                </div>
+                <div class="settings-card">
+                    <div class="setting-item">
+                        <label>Indirme Klasoru</label>
+                        <input type="text" id="setting-download-dir" class="setting-input">
+                    </div>
+                    <div class="setting-item">
+                        <label>Varsayilan Maks. Sonuc</label>
+                        <select id="setting-max-results" class="setting-input">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="300">300</option>
+                            <option value="500">500</option>
+                            <option value="1000">1000</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Dosya Organizasyonu</label>
+                        <select id="setting-organize" class="setting-input">
+                            <option value="year">Yila Gore</option>
+                            <option value="source">Kaynaga Gore</option>
+                            <option value="topic">Konuya Gore</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Eszamanli Indirme</label>
+                        <select id="setting-concurrent" class="setting-input">
+                            <option value="3">3</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <button class="save-btn" id="save-settings-btn">Kaydet</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="toast-container" id="toast-container"></div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
